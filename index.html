@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para mi amor ❤️</title>
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+/* ---------------------- ESTILOS GENERALES ----------------------- */
+body {
+    margin: 0;
+    font-family: "Poppins", sans-serif;
+    background: linear-gradient(180deg, #ffd4e5, #ffebf3);
+    overflow-x: hidden;
+    text-align: center;
+}
+
+h1 {
+    font-family: "Great Vibes", cursive;
+    font-size: 60px;
+    color: #ff2e63;
+    text-shadow: 0 0 10px #ffb3c6;
+    margin-bottom: 20px;
+}
+
+section {
+    display: none;
+    padding: 60px 10%;
+    animation: fadeIn 1s ease-in-out;
+}
+
+#inicio { display: block; }
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------------------- BOTONES ----------------------- */
+.btn {
+    padding: 15px 35px;
+    background: #ff2e63;
+    color: white;
+    font-size: 22px;
+    border: none;
+    border-radius: 40px;
+    cursor: pointer;
+    box-shadow: 0 0 20px #ffa7be;
+    transition: 0.3s;
+}
+.btn:hover {
+    background: #ff4d88;
+    transform: scale(1.08);
+}
+
+/* ---------------------- CORAZON PRINCIPAL ----------------------- */
+.heart {
+    width: 160px;
+    height: 160px;
+    background: #ff2e63;
+    position: relative;
+    margin: 120px auto 20px;
+    transform: rotate(-45deg);
+    animation: latido 1.2s infinite ease-in-out;
+    filter: drop-shadow(0 0 25px #ff8fb2);
+}
+
+.heart:before,
+.heart:after {
+    content: "";
+    width: 160px;
+    height: 160px;
+    background: #ff2e63;
+    border-radius: 50%;
+    position: absolute;
+}
+
+.heart:before { top: -80px; left: 0; }
+.heart:after { left: 80px; top: 0; }
+
+@keyframes latido {
+    0% { transform: scale(1) rotate(-45deg); }
+    50% { transform: scale(1.25) rotate(-45deg); }
+    100% { transform: scale(1) rotate(-45deg); }
+}
+
+/* ---------------------- CARTA ----------------------- */
+.cartaBox {
+    background: white;
+    padding: 40px;
+    margin: auto;
+    max-width: 650px;
+    border-radius: 25px;
+    box-shadow: 0 0 30px #ffb6d1;
+}
+
+#carta {
+    font-size: 22px;
+    font-family: "Poppins";
+    white-space: pre-wrap;
+    line-height: 1.7;
+    color: #444;
+    text-align: left;
+}
+
+/* ---------------------- GALERÍA ----------------------- */
+.galeria {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.galeria img {
+    width: 250px;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 25px;
+    box-shadow: 0 10px 25px #ffa2bb;
+    transition: 0.4s;
+}
+
+.galeria img:hover {
+    transform: scale(1.12);
+    box-shadow: 0 0 35px #ff4d7a;
+}
+
+/* ---------------------- MENSAJE SORPRESA ----------------------- */
+#mensajeS {
+    font-size: 30px;
+    color: #ff2e63;
+    font-family: "Great Vibes", cursive;
+    opacity: 0;
+    transition: 1s;
+}
+
+/* ---------------------- JUEGO ----------------------- */
+#juegoArea {
+    height: 450px;
+    position: relative;
+    overflow: hidden;
+    background: white;
+    border-radius: 25px;
+    box-shadow: 0 0 25px #ffa4c5;
+}
+
+/* CORAZONES DEL JUEGO */
+.corazonito {
+    width: 45px;
+    height: 45px;
+    background: #ff2e63;
+    position: absolute;
+    border-radius: 50% 50% 0 0;
+    transform: rotate(-45deg);
+    animation: flotar 6s linear infinite;
+    transition: 0.2s;
+    filter: drop-shadow(0 0 10px rgba(255,0,100,0.5));
+}
+
+/* Animación de flotar */
+@keyframes flotar {
+    0% { transform: translateY(450px) rotate(-45deg); opacity: 1; }
+    100% { transform: translateY(-150px) rotate(-45deg); opacity: 1; }
+}
+
+/* Forma del corazón */
+.corazonito:before,
+.corazonito:after {
+    content: "";
+    width: 45px;
+    height: 45px;
+    background: inherit;
+    position: absolute;
+    border-radius: 50%;
+}
+
+.corazonito:before { top: -22px; left: 0; }
+.corazonito:after { left: 22px; top: 0; }
+
+/* ANIMACIÓN DE EXPLOSIÓN */
+.explotar {
+    animation: pop 0.3s forwards ease-out;
+}
+
+@keyframes pop {
+    0% { transform: scale(1) rotate(-45deg); opacity: 1; }
+    100% { transform: scale(2) rotate(-45deg); opacity: 0; }
+}
+
+/* ---------------------- FINAL ----------------------- */
+.teamo {
+    font-size: 90px;
+    color: #ff0a54;
+    text-shadow: 0 0 25px #ff72a1, 0 0 50px #ffaec6;
+    margin-top: 140px;
+}
+
+#corazonesF {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+}
+
+/* ---------------------- RESPONSIVE ----------------------- */
+@media (max-width: 768px) {
+
+    h1 {
+        font-size: 45px;
+    }
+
+    .heart {
+        width: 120px;
+        height: 120px;
+    }
+    .heart:before,
+    .heart:after {
+        width: 120px;
+        height: 120px;
+    }
+    .heart:before { top: -60px; }
+    .heart:after { left: 60px; }
+
+    .cartaBox {
+        width: 90%;
+        padding: 25px;
+    }
+
+    #carta {
+        font-size: 18px;
+    }
+
+    .galeria img {
+        width: 160px;
+        height: 160px;
+    }
+
+    .teamo {
+        font-size: 60px;
+        margin-top: 80px;
+    }
+
+    #juegoArea {
+        height: 350px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    h1 {
+        font-size: 38px;
+    }
+
+    .btn {
+        font-size: 18px;
+        padding: 12px 25px;
+    }
+
+    .galeria img {
+        width: 130px;
+        height: 130px;
+    }
+
+    .teamo {
+        font-size: 50px;
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- ---------------------- INICIO ----------------------- -->
+<section id="inicio">
+    <div class="heart"></div>
+    <button class="btn" onclick="mostrar('cartaSec'); escribirCarta();">Entrar ❤️</button>
+</section>
+
+<!-- ---------------------- CARTA ----------------------- -->
+<section id="cartaSec">
+    <h1>Una carta para ti 💌</h1>
+    <div class="cartaBox">
+        <p id="carta"></p>
+    </div>
+    <br>
+    <button class="btn" onclick="mostrar('fotosSec')">Siguiente ➜</button>
+</section>
+
+<!-- ---------------------- FOTOS ----------------------- -->
+<section id="fotosSec">
+    <h1>Tú toda hermosa ✨</h1>
+    <div class="galeria">
+        <img src="foto1.jpg">
+        <img src="foto2.jpg">
+        <img src="foto3.jpg">
+    </div>
+    <br>
+    <button class="btn" onclick="mostrar('sorpresaSec')">Continuar ➜</button>
+</section>
+
+<!-- ---------------------- SORPRESA ----------------------- -->
+<section id="sorpresaSec">
+    <h1>Una sorpresa para ti 🎁</h1>
+    <button class="btn" onclick="revelar()">Toca aquí</button>
+
+    <p id="mensajeS" style="white-space: pre-wrap; font-size:26px; text-align:center;">
+Ana…
+
+Tú llegaste a mi vida como un rayo de calma,
+como un abrazo que no se pide pero llega,
+como un suspiro que lo dice todo sin palabras.
+
+Contigo, los días son más suaves
+y las noches más bonitas.
+Me haces querer ser mejor,
+me haces sentir que el mundo tiene sentido.
+
+Eres mi paz, mi sonrisa,
+mi lugar favorito en todo el tiempo.
+
+Te amo más de lo que digo
+y más de lo que imagino.
+Gracias por existir, Ana.
+❤️
+    </p>
+
+    <br><br>
+    <button class="btn" onclick="mostrar('juegoSec')">Siguiente ➜</button>
+</section>
+
+<!-- ---------------------- JUEGO ----------------------- -->
+<section id="juegoSec">
+    <h1>Mini juego: atrapa los corazones ❤️</h1>
+    <p style="font-size:20px;">Toca 7 corazones para seguir</p>
+    <div id="juegoArea"></div>
+    <br>
+    <button id="finalBtn" class="btn" style="display:none;"
+            onclick="mostrar('finalSec'); lanzarCorazones();">Finalizar ➜</button>
+</section>
+
+<!-- ---------------------- FINAL TE AMO ----------------------- -->
+<section id="finalSec">
+    <h1 class="teamo">TE AMO ❤️</h1>
+    <div id="corazonesF"></div>
+</section>
+
+<!-- ---------------------- SONIDO ----------------------- -->
+<audio id="popSound" src="https://cdn.pixabay.com/audio/2022/03/15/audio_1e6c142f52.mp3"></audio>
+
+<script>
+/* Cambiar sección */
+function mostrar(sec) {
+    document.querySelectorAll("section").forEach(s => s.style.display = "none");
+    document.getElementById(sec).style.display = "block";
+}
+
+/* Carta animada */
+const textoCarta = `Mi amor,
+Desde que llegaste a mi vida, todo tiene más luz, más magia y más sentido.
+Tú llenas mis días de felicidad, paz y una ternura que jamás imaginé.
+Gracias por cada sonrisa, cada abrazo, cada momento que compartimos.
+
+Eres mi sueño bonito hecho realidad.
+Te amo con todo mi corazón. ❤️`;
+
+let i = 0;
+function escribirCarta() {
+    if (i < textoCarta.length) {
+        document.getElementById("carta").innerHTML += textoCarta.charAt(i);
+        i++;
+        setTimeout(escribirCarta, 40);
+    }
+}
+
+/* Sorpresa */
+function revelar() {
+    const msg = document.getElementById("mensajeS");
+    msg.style.opacity = 1;
+}
+
+/* ---------------------- JUEGO ----------------------- */
+let atrapados = 0;
+
+function crearCorazon() {
+    const c = document.createElement("div");
+    c.classList.add("corazonito");
+
+    const colores = ["#ff2e63", "#ff5d8f", "#ff87b3", "#ffaccb"];
+    c.style.background = colores[Math.floor(Math.random() * colores.length)];
+
+    c.style.left = Math.random() * 80 + "vw";
+    c.style.top = "400px";
+
+    c.onclick = () => {
+        atrapados++;
+
+        document.getElementById("popSound").play();
+
+        c.classList.add("explotar");
+
+        setTimeout(() => c.remove(), 300);
+
+        if (atrapados >= 7) {
+            document.getElementById("finalBtn").style.display = "inline-block";
+        }
+    };
+
+    document.getElementById("juegoArea").appendChild(c);
+
+    setTimeout(() => c.remove(), 6000);
+}
+
+setInterval(crearCorazon, 800);
+
+/* ---------------------- CORAZONES FINALES ----------------------- */
+function lanzarCorazones() {
+    setInterval(() => {
+        const c = document.createElement("div");
+        c.classList.add("corazonito");
+
+        const colores = ["#ff2e63", "#ff5d8f", "#ff87b3", "#ffaccb"];
+        c.style.background = colores[Math.floor(Math.random() * colores.length)];
+
+        c.style.left = Math.random() * 100 + "vw";
+        c.style.top = "100vh";
+
+        document.getElementById("corazonesF").appendChild(c);
+
+        setTimeout(() => c.remove(), 4500);
+    }, 200);
+}
+</script>
+</body>
+</html>
